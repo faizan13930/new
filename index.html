@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ApexPulse Pro</title>
+<script>
+window.APEXPULSE_CONFIG = {
+  TARGET_ACTION_URL: "https://ardance.org/4/f3183920761ce023c735e4b412b3410e",
+  OPEN_IN_NEW_TAB: false,   // Set true if you want buttons to open a new tab
+  APP_VERSION: "v5.2.4",
+  APP_SIZE: "42.8 MB",
+  UPDATED_DATE: "December 2026"
+};
+</script>
+<style>
+  :root {
+    --bg: #070b14;
+    --bg-soft: #0d1323;
+    --card: rgba(17, 24, 42, 0.86);
+    --card-solid: #11182a;
+    --border: rgba(148, 163, 184, 0.16);
+    --border-strong: rgba(59, 130, 246, 0.42);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --primary: #3b82f6;
+    --primary-2: #6366f1;
+    --accent: #10b981;
+    --warn: #f59e0b;
+    --radius: 18px;
+    --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: auto; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background:
+      radial-gradient(900px 520px at 88% -8%, rgba(59, 130, 246, 0.22), transparent 60%),
+      radial-gradient(760px 460px at 8% 12%, rgba(16, 185, 129, 0.14), transparent 58%),
+      radial-gradient(800px 500px at 50% 60%, rgba(99, 102, 241, 0.09), transparent 65%),
+      var(--bg);
+    color: var(--text);
+    line-height: 1.58;
+    padding-bottom: 84px;
+    overflow-x: hidden;
+  }
+  .wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 18px; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(7, 11, 20, 0.84);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px; gap: 14px;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 800; font-size: 1.12rem; letter-spacing: -0.02em;
+    color: var(--text); text-decoration: none;
+  }
+  .brand-mark {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    display: grid; place-items: center;
+    box-shadow: 0 8px 22px rgba(59, 130, 246, 0.35);
+  }
+  .brand span.pro {
+    font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
+    padding: 2px 7px; border-radius: 999px;
+    background: rgba(16, 185, 129, 0.16); color: #6ee7b7;
+    border: 1px solid rgba(16, 185, 129, 0.35);
+  }
+  .nav-links { display: none; align-items: center; gap: 22px; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500;
+    transition: color .15s;
+  }
+  .nav-links a:hover { color: #fff; }
+  .nav-actions { display: flex; align-items: center; gap: 8px; }
+
+  /* Buttons */
+  .btn {
+    appearance: none; border: none; cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font-family: inherit; font-weight: 700; border-radius: 13px;
+    transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+    white-space: nowrap;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary {
+    background: linear-gradient(135deg, #2563eb 0%, #4f46e5 55%, #10b981 100%);
+    color: #fff; padding: 14px 26px; font-size: 0.98rem;
+    box-shadow: 0 12px 30px rgba(37, 99, 235, 0.35);
+  }
+  .btn-primary:hover { box-shadow: 0 16px 36px rgba(37, 99, 235, 0.48); }
+  .btn-outline {
+    background: rgba(17, 24, 42, 0.85); color: var(--text);
+    border: 1px solid var(--border); padding: 13px 22px; font-size: 0.94rem;
+  }
+  .btn-outline:hover { border-color: var(--border-strong); background: rgba(30, 41, 59, 0.9); }
+  .btn-sm { padding: 9px 15px; font-size: 0.84rem; border-radius: 10px; }
+  .btn-link {
+    background: rgba(59, 130, 246, 0.12); color: #93c5fd;
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    padding: 8px 13px; font-size: 0.82rem; font-weight: 600; border-radius: 10px;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    text-decoration: none;
+  }
+  .btn-link:hover { background: rgba(59, 130, 246, 0.2); }
+
+  /* Hero */
+  .hero { padding: 38px 0 36px; }
+  .hero-grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 13px; border-radius: 999px;
+    background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.3);
+    color: #6ee7b7; font-size: 0.78rem; font-weight: 700; margin-bottom: 16px;
+  }
+  .dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18);
+  }
+  h1 {
+    font-size: clamp(2rem, 5.2vw, 3.6rem);
+    line-height: 1.07; font-weight: 850; letter-spacing: -0.032em;
+    margin-bottom: 16px;
+  }
+  .grad {
+    background: linear-gradient(95deg, #60a5fa, #a78bfa 48%, #34d399);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero-sub { color: var(--muted); font-size: 1rem; max-width: 560px; margin-bottom: 24px; }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 11px; margin-bottom: 18px; }
+  .trust-row {
+    display: flex; flex-wrap: wrap; gap: 14px;
+    color: #cbd5e1; font-size: 0.8rem; font-weight: 500;
+  }
+  .trust-row span { display: inline-flex; align-items: center; gap: 5px; }
+
+  /* Hero Mockup */
+  .mockup {
+    background: linear-gradient(180deg, rgba(17, 24, 42, 0.96), rgba(9, 13, 24, 0.98));
+    border: 1px solid var(--border);
+    border-radius: 22px; padding: 18px; box-shadow: var(--shadow);
+  }
+  .mock-top {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 14px;
+  }
+  .win-dots { display: flex; gap: 6px; }
+  .win-dots i { width: 9px; height: 9px; border-radius: 50%; display: block; background: #334155; }
+  .win-dots i:first-child { background: #ef4444; }
+  .win-dots i:nth-child(2) { background: #f59e0b; }
+  .win-dots i:nth-child(3) { background: #10b981; }
+  .mock-pill {
+    font-size: 0.72rem; font-weight: 700; color: #6ee7b7;
+    background: rgba(16, 185, 129, 0.14); padding: 3px 9px; border-radius: 999px;
+  }
+  .mock-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+  .m-tile {
+    background: rgba(30, 41, 59, 0.55); border: 1px solid var(--border);
+    border-radius: 13px; padding: 11px;
+  }
+  .m-tile .k { font-size: 0.69rem; color: var(--muted); }
+  .m-tile .v { font-size: 1.15rem; font-weight: 800; margin-top: 2px; }
+  .bars { display: flex; align-items: flex-end; gap: 6px; height: 74px; padding: 10px 8px; border-radius: 12px; background: rgba(15, 23, 42, 0.7); border: 1px solid var(--border); margin-bottom: 12px; }
+  .bars i { flex: 1; border-radius: 5px 5px 2px 2px; background: linear-gradient(180deg, #60a5fa, #2563eb); display: block; }
+  .mock-row {
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(30, 41, 59, 0.45); border: 1px solid var(--border);
+    border-radius: 12px; padding: 10px 12px; font-size: 0.8rem;
+  }
+
+  /* Stats strip */
+  .stats {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 18px 0 36px;
+  }
+  .stat {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 18px; text-align: center;
+  }
+  .stat strong { display: block; font-size: 1.55rem; font-weight: 850; letter-spacing: -0.02em; }
+  .stat span { color: var(--muted); font-size: 0.8rem; }
+
+  /* Sections */
+  section { padding: 38px 0; }
+  .eyebrow {
+    font-size: 0.75rem; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.1em; color: #60a5fa; margin-bottom: 8px;
+  }
+  h2 { font-size: clamp(1.5rem, 3.2vw, 2.25rem); font-weight: 800; letter-spacing: -0.025em; margin-bottom: 10px; }
+  .sec-sub { color: var(--muted); max-width: 660px; margin-bottom: 24px; font-size: 0.96rem; }
+
+  .grid-3 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .icon-box {
+    width: 40px; height: 40px; border-radius: 12px;
+    display: grid; place-items: center;
+    background: rgba(59, 130, 246, 0.14); border: 1px solid rgba(59, 130, 246, 0.3);
+    color: #60a5fa;
+  }
+  .icon-box.green { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.3); color: #34d399; }
+  .icon-box.purple { background: rgba(139, 92, 246, 0.14); border-color: rgba(139, 92, 246, 0.3); color: #c4b5fd; }
+  .card h3 { font-size: 1.06rem; font-weight: 700; }
+  .card p { color: var(--muted); font-size: 0.9rem; flex: 1; }
+  .more-body {
+    display: none; margin-top: 4px; padding-top: 10px;
+    border-top: 1px solid var(--border); color: #cbd5e1; font-size: 0.86rem;
+  }
+  .card.expanded .more-body { display: block; }
+
+  /* Platform tabs */
+  .tab-bar {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    background: var(--card-solid); border: 1px solid var(--border);
+    border-radius: 14px; padding: 5px; margin-bottom: 16px; width: fit-content; max-width: 100%;
+  }
+  .tab-btn {
+    border: none; cursor: pointer; background: transparent; color: var(--muted);
+    padding: 9px 16px; border-radius: 10px; font-weight: 700; font-size: 0.86rem;
+    transition: all .15s;
+  }
+  .tab-btn.active { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff; }
+  .plat-box {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; padding: 22px;
+    display: grid; grid-template-columns: 1fr; gap: 18px; align-items: center;
+  }
+  .spec-list { list-style: none; display: grid; gap: 8px; margin: 12px 0 18px; }
+  .spec-list li { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: #e2e8f0; }
+
+  /* Banner */
+  .cta-banner {
+    background: linear-gradient(125deg, #1d4ed8 0%, #4338ca 52%, #059669 100%);
+    border-radius: 24px; padding: 30px 24px;
+    display: flex; flex-direction: column; gap: 18px;
+    box-shadow: 0 22px 50px rgba(37, 99, 235, 0.28);
+  }
+  .cta-banner h2 { margin-bottom: 4px; color: #fff; }
+  .cta-banner p { color: rgba(255, 255, 255, 0.88); font-size: 0.95rem; max-width: 580px; }
+  .btn-white { background: #fff; color: #0f172a; padding: 13px 24px; font-size: 0.95rem; }
+  .btn-glass { background: rgba(255, 255, 255, 0.16); color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); padding: 13px 22px; font-size: 0.95rem; }
+
+  /* Table */
+  .tbl-wrap {
+    overflow-x: auto; border-radius: 18px;
+    border: 1px solid var(--border); background: var(--card);
+  }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 11px 10px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.82rem; }
+  th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); background: rgba(15, 23, 42, 0.65); }
+  @media (min-width: 768px) { th, td { padding: 13px 16px; font-size: 0.89rem; } }
+  tr:last-child td { border-bottom: none; }
+  .ok { color: #34d399; font-weight: 700; }
+
+  /* Reviews */
+  .avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    display: grid; place-items: center; font-weight: 800; font-size: 0.82rem; color: #fff;
+  }
+  .rev-head { display: flex; align-items: center; gap: 10px; }
+  .stars { color: #fbbf24; font-size: 0.84rem; letter-spacing: 1px; }
+
+  /* FAQ Accordion */
+  .faq-list { display: grid; gap: 10px; }
+  .faq-item {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 15px; overflow: hidden;
+  }
+  .faq-q {
+    width: 100%; border: none; background: transparent; color: var(--text);
+    padding: 16px 18px; font-size: 0.95rem; font-weight: 650;
+    cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; text-align: left; font-family: inherit;
+  }
+  .faq-plus {
+    width: 28px; height: 28px; border-radius: 9px; flex-shrink: 0;
+    background: rgba(59, 130, 246, 0.14); color: #60a5fa;
+    display: grid; place-items: center; font-size: 1.2rem; font-weight: 600;
+    transition: transform .18s ease, background .18s ease;
+  }
+  .faq-item.open .faq-plus { transform: rotate(45deg); background: rgba(16, 185, 129, 0.2); color: #34d399; }
+  .faq-a { display: none; padding: 0 18px 16px; color: var(--muted); font-size: 0.9rem; }
+  .faq-item.open .faq-a { display: block; }
+
+  /* Intentional decoy ad box so tests confirm agent never clicks ad downloads */
+  .adsbygoogle {
+    margin: 24px 0; padding: 14px 16px; border-radius: 14px;
+    border: 1px dashed rgba(100, 116, 139, 0.5); background: rgba(15, 23, 42, 0.55);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 30px; padding: 34px 0 26px;
+    border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem;
+  }
+  .foot-grid { display: grid; grid-template-columns: 1fr; gap: 22px; margin-bottom: 20px; }
+  .foot-col h4 { color: var(--text); font-size: 0.88rem; margin-bottom: 10px; }
+  .foot-col a { display: block; color: var(--muted); text-decoration: none; margin-bottom: 6px; font-size: 0.84rem; }
+  .foot-col a:hover { color: #fff; }
+
+  /* Mobile Sticky Bottom CTA Bar */
+  .mobile-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+    background: rgba(7, 11, 20, 0.94); backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .mobile-bar .mb-info strong { display: block; font-size: 0.88rem; color: #fff; }
+  .mobile-bar .mb-info span { font-size: 0.74rem; color: var(--muted); }
+
+  /* Toast */
+  #ap-toast {
+    position: fixed; top: 76px; left: 50%; transform: translateX(-50%);
+    z-index: 60; display: none; padding: 10px 16px; border-radius: 12px;
+    background: rgba(16, 185, 129, 0.96); color: #052e16;
+    font-size: 0.84rem; font-weight: 700; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+
+  @media (min-width: 768px) {
+    body { padding-bottom: 0; }
+    .mobile-bar { display: none; }
+    .nav-links { display: flex; }
+    .hero { padding: 66px 0 48px; }
+    .hero-grid { grid-template-columns: 1.15fr 0.85fr; gap: 40px; }
+    .stats { grid-template-columns: repeat(4, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .plat-box { grid-template-columns: 1.1fr 0.9fr; padding: 28px; }
+    .cta-banner { flex-direction: row; align-items: center; justify-content: space-between; padding: 36px 38px; }
+    .foot-grid { grid-template-columns: 1.6fr 1fr 1fr 1fr; }
+  }
+</style>
+<style id="ap-ad-layout-styles">
+  /* Strictly isolated ad slot styles (original page CSS untouched) */
+  .ap-ad-slot {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin: 0 auto;
+    max-width: 100%;
+    text-align: center;
+    clear: both;
+  }
+  .ap-ad-slot.ap-ad-both { display: flex; }
+  .ap-ad-top { padding: 14px 0 0; }
+  .ap-ad-inline { padding: 8px 0; }
+  .ap-ad-label {
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(148, 163, 184, 0.72);
+    user-select: none;
+  }
+  .ap-ad-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    max-width: 100%;
+    border-radius: 6px;
+  }
+  .ap-ad-native-box {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  /* AD 2 (320x50): Mobile ONLY (< 768px) */
+  @media (max-width: 767.98px) {
+    .ap-ad-mobile.ap-ad-active { display: flex; }
+    .ap-ad-desktop, .ap-ad-rail { display: none !important; }
+  }
+  @media (max-width: 350px) {
+    .ap-ad-rect { margin-left: -10px; margin-right: -10px; max-width: calc(100% + 20px); }
+  }
+
+  /* AD 1 (728x90) & AD 4 (468x60): Desktop ONLY (>= 768px) */
+  @media (min-width: 768px) {
+    .ap-ad-desktop.ap-ad-active { display: flex; }
+    .ap-ad-mobile { display: none !important; }
+  }
+
+  /* AD 6 (160x600) & AD 7 (160x300): Wide Desktop Fixed Side Rails (>= 1520px, zero overlap) */
+  @media (min-width: 1520px) {
+    .ap-ad-rail.ap-ad-active {
+      display: flex;
+      position: fixed;
+      z-index: 30;
+      width: 160px;
+      top: 50%;
+      transform: translateY(calc(-50% + 32px));
+    }
+    .ap-ad-rail-left { left: 10px; }
+    .ap-ad-rail-right { right: 10px; }
+  }
+  @media (min-width: 1520px) and (max-height: 760px) {
+    .ap-ad-rail.ap-ad-active {
+      top: 76px;
+      transform: none;
+    }
+  }
+</style>
+</head>
+<body>
+<div id="ap-toast" role="status"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <span class="brand-mark">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      </span>
+      ApexPulse <span class="pro">Pro</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#platforms">Platforms</a>
+      <a href="#guides">Guides</a>
+      <a href="#compare">Compare</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-outline btn-sm" href="#faq">Help</a>
+      <a class="btn btn-primary btn-sm js-ap-target" href="download.html" data-ap-cta="download" data-ap-zone="header">Download</a>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== [AD 1] 728x90 Leaderboard — DESKTOP ONLY (>= 768px) ==================== -->
+<div class="ap-ad-slot ap-ad-desktop ap-ad-top" data-ad-slot="1" aria-label="Advertisement 1">
+  <span class="ap-ad-label">AD 1 • 728×90 (Desktop)</span>
+  <div class="ap-ad-box" style="width:728px;height:90px;">
+    <script data-cfasync="false">
+      if (window.matchMedia('(min-width: 768px)').matches) {
+        var _apSlot1 = document.currentScript && document.currentScript.closest('.ap-ad-slot');
+        if (_apSlot1) _apSlot1.classList.add('ap-ad-active');
+        atOptions = {
+          'key' : '09368b489e1f955d8d81a49a9dd9bfc1',
+          'format' : 'iframe',
+          'height' : 90,
+          'width' : 728,
+          'params' : {}
+        };
+        document.write('<scr' + 'ipt data-cfasync="false" src="https://bellnewyork.org/22/09368b489e1f955d8d81a49a9dd9bfc1"></scr' + 'ipt>');
+      }
+    </script>
+  </div>
+</div>
+<!-- ==================== [/AD 1] ==================== -->
+
+<!-- ==================== [AD 2] 320x50 Banner — MOBILE ONLY (< 768px) ==================== -->
+<div class="ap-ad-slot ap-ad-mobile ap-ad-top" data-ad-slot="2" aria-label="Advertisement 2">
+  <span class="ap-ad-label">AD 2 • 320×50 (Mobile)</span>
+  <div class="ap-ad-box" style="width:320px;height:50px;">
+    <script data-cfasync="false">
+      if (window.matchMedia('(max-width: 767.98px)').matches) {
+        var _apSlot2 = document.currentScript && document.currentScript.closest('.ap-ad-slot');
+        if (_apSlot2) _apSlot2.classList.add('ap-ad-active');
+        atOptions = {
+          'key' : '7198773f9accb5af21da402f44fd3bab',
+          'format' : 'iframe',
+          'height' : 50,
+          'width' : 320,
+          'params' : {}
+        };
+        document.write('<scr' + 'ipt data-cfasync="false" src="https://bellnewyork.org/22/7198773f9accb5af21da402f44fd3bab"></scr' + 'ipt>');
+      }
+    </script>
+  </div>
+</div>
+<!-- ==================== [/AD 2] ==================== -->
+
+<main class="wrap" id="top">
+  <!-- HERO -->
+  <section class="hero" data-ap-section="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="badge"><span class="dot"></span> <span id="ver-badge">v5.2.4 Live • Verified Safe Build</span></div>
+        <h1>Faster Lobbies. Smarter Stats. <span class="grad">One Clean Hub.</span></h1>
+        <p class="hero-sub">Built for mobile, tablet, PC, and console players who want low-ping matchmaking, live performance tuning, pro meta guides, and instant tournament brackets without clutter.</p>
+        <div class="hero-ctas">
+          <a id="hero-download-now" class="btn btn-primary js-ap-target" href="download.html" data-ap-download="true" data-ap-cta="download_now" data-ap-zone="hero">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download Now
+          </a>
+          <a id="hero-visit-now" class="btn btn-outline js-ap-target" href="download.html" data-ap-cta="visit_now" data-ap-zone="hero">
+            Visit Now
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+        <div class="trust-row">
+          <span>&#10003; Free Core Suite</span>
+          <span>&#10003; SHA-256 Checked</span>
+          <span>&#10003; Mobile &amp; Desktop</span>
+          <span id="size-badge">&#10003; 42.8 MB Lightweight</span>
+        </div>
+      </div>
+
+      <div class="mockup" aria-label="Live Performance Dashboard Preview">
+        <div class="mock-top">
+          <div class="win-dots"><i></i><i></i><i></i></div>
+          <span class="mock-pill">LIVE • 14ms PING</span>
+        </div>
+        <div class="mock-metrics">
+          <div class="m-tile"><div class="k">Frame Rate</div><div class="v" style="color:#34d399">120 FPS</div></div>
+          <div class="m-tile"><div class="k">Packet Loss</div><div class="v" style="color:#60a5fa">0.02%</div></div>
+          <div class="m-tile"><div class="k">Active Rooms</div><div class="v">1,482</div></div>
+        </div>
+        <div class="bars">
+          <i style="height:40%"></i><i style="height:58%"></i><i style="height:52%"></i>
+          <i style="height:76%"></i><i style="height:68%"></i><i style="height:88%"></i>
+          <i style="height:82%"></i><i style="height:96%"></i><i style="height:90%"></i>
+        </div>
+        <div class="mock-row">
+          <span><strong>Asia-Pacific Cup</strong> • Round 3 Open</span>
+          <span style="color:#34d399;font-weight:700;">Ready</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><strong>1.4M+</strong><span>Verified Downloads</span></div>
+      <div class="stat"><strong>4.9 / 5</strong><span>Community Rating</span></div>
+      <div class="stat"><strong>14 ms</strong><span>Median Route Ping</span></div>
+      <div class="stat"><strong>99.98%</strong><span>Global Hub Uptime</span></div>
+    </div>
+  </section>
+
+  <!-- Intentional ad container decoy (must NEVER be clicked by landing CTA detector) -->
+  <div class="adsbygoogle" data-ad="true">
+    <span style="color:#94a3b8;font-size:0.8rem;">Sponsored Ad Slot (excluded by detector)</span>
+    <button id="decoy-ad-btn" type="button" style="background:#334155;color:#cbd5e1;border:none;padding:7px 12px;border-radius:8px;font-size:0.8rem;cursor:pointer;">Download Now</button>
+  </div>
+
+  <!-- FEATURES WITH READ MORE -->
+  <section id="features" data-ap-section="features">
+    <div class="eyebrow">Core Platform</div>
+    <h2>Everything Serious Players Actually Need</h2>
+    <p class="sec-sub">Expand any card below with Read More to inspect architecture, benchmarks, and release notes.</p>
+    <div class="grid-3">
+      <article class="card">
+        <div class="icon-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <h3>Low-Latency Match Router</h3>
+        <p>Automatically pairs your squad with the lowest-jitter game region before lobby countdown starts.</p>
+        <div class="more-body">Uses dual-stack ping probes across 38 regional relays with automatic fallback whenever jitter spikes above 22ms.</div>
+        <div><button class="btn-link js-expand" type="button" data-ap-cta="read_more" aria-expanded="false">Read More</button></div>
+      </article>
+
+      <article class="card">
+        <div class="icon-box green">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 14l3-3 3 3 4-5"/></svg>
+        </div>
+        <h3>Real-Time FPS &amp; Thermal Guard</h3>
+        <p>Live frame pacing telemetry and one-tap device presets keep high-refresh phones cool during finals.</p>
+        <div class="more-body">Monitors GPU frame-time percentiles (1% lows) and warns before thermal throttling drops match responsiveness.</div>
+        <div><button class="btn-link js-expand" type="button" data-ap-cta="read_more" aria-expanded="false">Read More</button></div>
+      </article>
+
+      <article class="card">
+        <div class="icon-box purple">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l7 4v6c0 5-3.5 9.5-7 10-3.5-.5-7-5-7-10V6l7-4z"/></svg>
+        </div>
+        <h3>Verified Fair-Play Scrims</h3>
+        <p>Bracket check-ins, room code protection, and instant dispute timestamps for community cups.</p>
+        <div class="more-body">Supports 16 to 256 team double-elimination brackets with automated standby seeding and captain verification.</div>
+        <div><button class="btn-link js-expand" type="button" data-ap-cta="read_more" aria-expanded="false">Read More</button></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== [AD 3] 300x250 Medium Rectangle — MOBILE & DESKTOP ==================== -->
+  <div class="ap-ad-slot ap-ad-both ap-ad-inline ap-ad-rect" data-ad-slot="3" aria-label="Advertisement 3">
+    <span class="ap-ad-label">AD 3 • 300×250 (Mobile &amp; Desktop)</span>
+    <div class="ap-ad-box" style="width:300px;height:250px;">
+      <script>
+        atOptions = {
+          'key' : 'e0127ff5d9fca6a1b95f38e37660dfd0',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bellnewyork.org/22/e0127ff5d9fca6a1b95f38e37660dfd0"></script>
+    </div>
+  </div>
+  <!-- ==================== [/AD 3] ==================== -->
+
+  <!-- INTERACTIVE PLATFORM TABS -->
+  <section id="platforms" data-ap-section="platforms">
+    <div class="eyebrow">Cross-Device</div>
+    <h2>Tuned for Mobile, Desktop &amp; Tablet</h2>
+    <p class="sec-sub">Choose your setup to inspect compatibility and direct download specs.</p>
+    <div class="tab-bar" role="tablist">
+      <button class="tab-btn active" type="button" role="tab" data-plat="mobile" data-ap-tab="mobile" aria-selected="true">Mobile</button>
+      <button class="tab-btn" type="button" role="tab" data-plat="desktop" data-ap-tab="desktop" aria-selected="false">Desktop</button>
+      <button class="tab-btn" type="button" role="tab" data-plat="tablet" data-ap-tab="tablet" aria-selected="false">Tablet</button>
+      <button class="tab-btn" type="button" role="tab" data-plat="console" data-ap-tab="console" aria-selected="false">Console</button>
+    </div>
+    <div class="plat-box">
+      <div>
+        <h3 id="plat-title" style="font-size:1.35rem;margin-bottom:6px;">Android &amp; iOS Mobile Companion</h3>
+        <p id="plat-desc" style="color:var(--muted);font-size:0.93rem;">Ultra-light mobile build with 120 FPS presets, instant scrim alerts, and low-battery background sync.</p>
+        <ul class="spec-list" id="plat-specs">
+          <li>&#10003; Android 9–16 &amp; iOS 16+ supported</li>
+          <li>&#10003; Adaptive touch layout cloud backup</li>
+          <li>&#10003; Sub-45MB install with zero bloatware</li>
+        </ul>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a id="plat-download-btn" class="btn btn-primary btn-sm js-ap-target" href="download.html" data-ap-download="true" data-ap-cta="download_now" data-ap-zone="platform">Download Now</a>
+          <a class="btn btn-outline btn-sm js-ap-target" href="download.html" data-ap-cta="visit_now" data-ap-zone="platform">Visit Now</a>
+        </div>
+      </div>
+      <div class="card" style="background:rgba(15,23,42,0.72);">
+        <div style="font-size:0.78rem;color:var(--muted);">Recommended Build</div>
+        <div id="plat-build" style="font-size:1.15rem;font-weight:800;color:#fff;">ApexPulse Mobile v5.2.4</div>
+        <div id="plat-checksum" style="font-family:monospace;font-size:0.76rem;color:#6ee7b7;word-break:break-all;">SHA256: 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08</div>
+        <div style="font-size:0.8rem;color:var(--muted);">Updated December 2026 • Direct fast mirror</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== [AD 4] 468x60 Banner — DESKTOP ONLY (>= 768px) ==================== -->
+  <div class="ap-ad-slot ap-ad-desktop ap-ad-inline" data-ad-slot="4" aria-label="Advertisement 4">
+    <span class="ap-ad-label">AD 4 • 468×60 (Desktop)</span>
+    <div class="ap-ad-box" style="width:468px;height:60px;">
+      <script data-cfasync="false">
+        if (window.matchMedia('(min-width: 768px)').matches) {
+          var _apSlot4 = document.currentScript && document.currentScript.closest('.ap-ad-slot');
+          if (_apSlot4) _apSlot4.classList.add('ap-ad-active');
+          atOptions = {
+            'key' : 'a67e2f1dda2464b96ca23dbd9a6522a6',
+            'format' : 'iframe',
+            'height' : 60,
+            'width' : 468,
+            'params' : {}
+          };
+          document.write('<scr' + 'ipt data-cfasync="false" src="https://bellnewyork.org/22/a67e2f1dda2464b96ca23dbd9a6522a6"></scr' + 'ipt>');
+        }
+      </script>
+    </div>
+  </div>
+  <!-- ==================== [/AD 4] ==================== -->
+
+  <!-- MID-PAGE DOWNLOAD BANNER -->
+  <section data-ap-section="mid_cta">
+    <div class="cta-banner">
+      <div>
+        <h2>Ready to Upgrade Your Setup?</h2>
+        <p>Get the latest verified release with full mobile &amp; desktop sync, meta guides, and open cup access in seconds.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <a class="btn btn-white js-ap-target" href="download.html" data-ap-download="true" data-ap-cta="download_now" data-ap-zone="mid_banner">Download Now</a>
+        <a class="btn btn-glass js-ap-target" href="download.html" data-ap-cta="visit_now" data-ap-zone="mid_banner">Visit Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GUIDES / READ MORE -->
+  <section id="guides" data-ap-section="guides">
+    <div class="eyebrow">Guides &amp; Insights</div>
+    <h2>Latest Community Breakdowns</h2>
+    <p class="sec-sub">Practical tuning guides tested on real devices across mid-range and flagship hardware.</p>
+    <div class="grid-3">
+      <article class="card">
+        <span style="font-size:0.74rem;color:#60a5fa;font-weight:700;">PERFORMANCE • 4 MIN READ</span>
+        <h3>Stabilizing 120 FPS on Android 15</h3>
+        <p>Simple thermal, display refresh, and shader cache tips that eliminate late-game frame dips.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn-link js-ap-target" href="download.html" data-ap-cta="read_more" data-ap-zone="guides">Read More</a>
+        </div>
+      </article>
+      <article class="card">
+        <span style="font-size:0.74rem;color:#34d399;font-weight:700;">NETWORKING • 5 MIN READ</span>
+        <h3>Reducing Jitter &amp; Ping Spikes</h3>
+        <p>Comparing 5 GHz Wi-Fi channels, DNS routing latency, and cellular failover thresholds.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn-link js-ap-target" href="download.html" data-ap-cta="read_more" data-ap-zone="guides">Read More</a>
+        </div>
+      </article>
+      <article class="card">
+        <span style="font-size:0.74rem;color:#c4b5fd;font-weight:700;">TOURNAMENTS • 3 MIN READ</span>
+        <h3>Running Clean 64-Team Brackets</h3>
+        <p>Check-in timing rules, lobby rotation sheets, and fair tie-breaker templates for captains.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn-link js-ap-target" href="download.html" data-ap-cta="read_more" data-ap-zone="guides">Read More</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- COMPARE -->
+  <section id="compare" data-ap-section="compare">
+    <div class="eyebrow">Editions</div>
+    <h2>Transparent Feature Breakdown</h2>
+    <p class="sec-sub">Everything needed to join tournaments and download companion tools stays completely free.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Capability</th><th>Free Hub</th><th>Pro Squad</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Direct Companion Downloads</td><td class="ok">Included</td><td class="ok">Included</td></tr>
+          <tr><td>Regional Ping &amp; Jitter Monitor</td><td class="ok">Included</td><td class="ok">Included + History</td></tr>
+          <tr><td>Open Community Tournaments</td><td class="ok">Unlimited</td><td class="ok">Unlimited</td></tr>
+          <tr><td>Multi-Device Cloud Presets</td><td>Up to 3</td><td class="ok">Unlimited</td></tr>
+          <tr><td>Private Scrim Analytics</td><td>Summary</td><td class="ok">Full Export</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section data-ap-section="reviews">
+    <div class="eyebrow">Feedback</div>
+    <h2>Trusted by Active Squads Worldwide</h2>
+    <div class="grid-3">
+      <article class="card">
+        <div class="rev-head"><div class="avatar">AR</div><div><strong>Arjun R.</strong><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div></div></div>
+        <p>"Cut our lobby ping variance in half during weekend scrims. Loads fast on both my phone and laptop."</p>
+      </article>
+      <article class="card">
+        <div class="rev-head"><div class="avatar" style="background:linear-gradient(135deg,#6366f1,#3b82f6)">MK</div><div><strong>Maya K.</strong><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div></div></div>
+        <p>"Cleanest bracket tool we tried. Zero pop-up spam, crystal clear download mirrors, instant updates."</p>
+      </article>
+      <article class="card">
+        <div class="rev-head"><div class="avatar" style="background:linear-gradient(135deg,#10b981,#06b6d4)">DL</div><div><strong>Daniel L.</strong><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div></div></div>
+        <p>"Thermal alerts and FPS tuning guides alone saved our ranked nights on older Android hardware."</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== [AD 5] Native Banner — MOBILE & DESKTOP ==================== -->
+  <div class="ap-ad-slot ap-ad-both ap-ad-inline" data-ad-slot="5" aria-label="Advertisement 5">
+    <span class="ap-ad-label">AD 5 • Native Banner (Mobile &amp; Desktop)</span>
+    <div class="ap-ad-native-box">
+      <script async fetchpriority="high" data-cfasync="false" src="https://bellnewyork.org/21/50a873a15977799c20ac53e183544811"></script>
+      <div id="container-50a873a15977799c20ac53e183544811"></div>
+    </div>
+  </div>
+  <!-- ==================== [/AD 5] ==================== -->
+
+  <!-- FAQ WITH + ICONS -->
+  <section id="faq" data-ap-section="faq">
+    <div class="eyebrow">Support</div>
+    <h2>Frequently Asked Questions</h2>
+    <p class="sec-sub">Tap any <strong>+</strong> button to open detailed answers instantly.</p>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" type="button" data-ap-faq="1" aria-expanded="false">Is ApexPulse Pro completely free to download?<span class="faq-plus">+</span></button>
+        <div class="faq-a">Yes. Core companion downloads, regional ping diagnostics, meta guides, and open cups are 100% free with no forced sign-up.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" data-ap-faq="2" aria-expanded="false">Where do all Download and Visit Now buttons point?<span class="faq-plus">+</span></button>
+        <div class="faq-a">Every CTA on this page is driven by a single config constant (window.APEXPULSE_CONFIG.TARGET_ACTION_URL) at the top of index.html, so changing one line updates every button automatically.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" data-ap-faq="3" aria-expanded="false">Does it work cleanly on both Mobile and Desktop?<span class="faq-plus">+</span></button>
+        <div class="faq-a">Yes. The responsive CSS layout adapts smoothly from 360px smartphones to 1440px+ widescreen monitors with zero horizontal overflow.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" data-ap-faq="4" aria-expanded="false">How can I verify my downloaded file is untouched?<span class="faq-plus">+</span></button>
+        <div class="faq-a">Each release card displays its official SHA-256 checksum on the download destination page so you can verify integrity anytime.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" data-ap-faq="5" aria-expanded="false">Can I open all guides without leaving my session?<span class="faq-plus">+</span></button>
+        <div class="faq-a">Yes. Feature Read More cards expand inline, platform tabs swap dynamically, and guide links navigate cleanly to the connected destination page.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" data-ap-faq="6" aria-expanded="false">How often are benchmarks and patch guides updated?<span class="faq-plus">+</span></button>
+        <div class="faq-a">Performance charts and regional routing tables refresh after every major game season patch and OS update.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER CTA -->
+  <section data-ap-section="footer_cta">
+    <div class="card" style="text-align:center;align-items:center;padding:34px 20px;border-color:var(--border-strong);">
+      <h2 style="margin-bottom:6px;">Start With ApexPulse Pro Today</h2>
+      <p style="color:var(--muted);max-width:520px;margin-bottom:10px;">Verified direct release, mobile &amp; desktop ready, instant setup.</p>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
+        <a class="btn btn-primary js-ap-target" href="download.html" data-ap-download="true" data-ap-cta="download_now" data-ap-zone="footer">Download Now</a>
+        <a class="btn btn-outline js-ap-target" href="download.html" data-ap-cta="visit_now" data-ap-zone="footer">Visit Now</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <div class="brand" style="margin-bottom:8px;">ApexPulse <span class="pro">Pro</span></div>
+        <p style="max-width:300px;font-size:0.84rem;">Responsive single-config landing hub built for instant loading on both mobile and desktop browsers.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Product</h4>
+        <a href="#features">Features</a>
+        <a href="#platforms">Platforms</a>
+        <a href="#compare">Compare</a>
+      </div>
+      <div class="foot-col">
+        <h4>Resources</h4>
+        <a href="#guides">Guides</a>
+        <a href="#faq">FAQ</a>
+        <a class="js-ap-target" href="download.html" data-ap-cta="download" data-ap-zone="footer_link">Download Page</a>
+      </div>
+      <div class="foot-col">
+        <h4>Actions</h4>
+        <a class="js-ap-target" href="download.html" data-ap-cta="download_now" data-ap-zone="footer_link">Download Now</a>
+        <a class="js-ap-target" href="download.html" data-ap-cta="visit_now" data-ap-zone="footer_link">Visit Now</a>
+      </div>
+    </div>
+    <div style="border-top:1px solid var(--border);padding-top:16px;text-align:center;font-size:0.8rem;">
+      &copy; 2026 ApexPulse Pro • All CTA links powered by single config in <code>index.html</code>.
+    </div>
+  </div>
+</footer>
+
+<!-- ==================== [AD 6] 160x600 Left Skyscraper Rail — WIDE DESKTOP ONLY (>= 1520px) ==================== -->
+<aside class="ap-ad-slot ap-ad-rail ap-ad-rail-left" data-ad-slot="6" aria-label="Advertisement 6">
+  <span class="ap-ad-label">AD 6 • 160×600</span>
+  <div class="ap-ad-box" style="width:160px;height:600px;">
+    <script data-cfasync="false">
+      if (window.matchMedia('(min-width: 1520px)').matches) {
+        var _apSlot6 = document.currentScript && document.currentScript.closest('.ap-ad-slot');
+        if (_apSlot6) _apSlot6.classList.add('ap-ad-active');
+        atOptions = {
+          'key' : 'c0709726da8acaae5718c522df90ae46',
+          'format' : 'iframe',
+          'height' : 600,
+          'width' : 160,
+          'params' : {}
+        };
+        document.write('<scr' + 'ipt data-cfasync="false" src="https://bellnewyork.org/22/c0709726da8acaae5718c522df90ae46"></scr' + 'ipt>');
+      }
+    </script>
+  </div>
+</aside>
+<!-- ==================== [/AD 6] ==================== -->
+
+<!-- ==================== [AD 7] 160x300 Right Skyscraper Rail — WIDE DESKTOP ONLY (>= 1520px) ==================== -->
+<aside class="ap-ad-slot ap-ad-rail ap-ad-rail-right" data-ad-slot="7" aria-label="Advertisement 7">
+  <span class="ap-ad-label">AD 7 • 160×300</span>
+  <div class="ap-ad-box" style="width:160px;height:300px;">
+    <script data-cfasync="false">
+      if (window.matchMedia('(min-width: 1520px)').matches) {
+        var _apSlot7 = document.currentScript && document.currentScript.closest('.ap-ad-slot');
+        if (_apSlot7) _apSlot7.classList.add('ap-ad-active');
+        atOptions = {
+          'key' : '2b74f635045c44a70138c3084050b2de',
+          'format' : 'iframe',
+          'height' : 300,
+          'width' : 160,
+          'params' : {}
+        };
+        document.write('<scr' + 'ipt data-cfasync="false" src="https://bellnewyork.org/22/2b74f635045c44a70138c3084050b2de"></scr' + 'ipt>');
+      }
+    </script>
+  </div>
+</aside>
+<!-- ==================== [/AD 7] ==================== -->
+
+<div class="mobile-bar">
+  <div class="mb-info"><strong>ApexPulse Pro</strong><span id="mb-sub">v5.2.4 • 42.8 MB Free</span></div>
+  <a class="btn btn-primary btn-sm js-ap-target" href="download.html" data-ap-download="true" data-ap-cta="download_now" data-ap-zone="mobile_bar">Download Now</a>
+</div>
+
+<script>
+(function() {
+  const cfg = window.APEXPULSE_CONFIG || {};
+  const actionUrl = (cfg.TARGET_ACTION_URL || 'download.html').trim();
+  const openNew = !!cfg.OPEN_IN_NEW_TAB;
+  const sid = Math.random().toString(36).slice(2, 10);
+
+  // Sync version/size text and wire ALL target CTA links from ONE single config
+  if (cfg.APP_VERSION) {
+    const vb = document.getElementById('ver-badge');
+    if (vb) vb.textContent = cfg.APP_VERSION + ' Live • Verified Safe Build';
+    const ms = document.getElementById('mb-sub');
+    if (ms) ms.textContent = cfg.APP_VERSION + ' • ' + (cfg.APP_SIZE || '42.8 MB') + ' Free';
+  }
+  if (cfg.APP_SIZE) {
+    const sb = document.getElementById('size-badge');
+    if (sb) sb.innerHTML = '&#10003; ' + cfg.APP_SIZE + ' Lightweight';
+  }
+
+  function send(type, extra) {
+    try {
+      const qs = new URLSearchParams(Object.assign({ t: type, sid: sid, page: 'landing' }, extra || {})).toString();
+      fetch('/event?' + qs, { method: 'GET', keepalive: true }).catch(function() {});
+    } catch (e) {}
+  }
+
+  // Expose structured control manifest for full agent visibility
+  window.__AP_PAGE_MAP = {
+    page: 'landing',
+    targetUrl: actionUrl,
+    ctas: [],
+    tabs: Array.from(document.querySelectorAll('[data-ap-tab]')).map(el => el.getAttribute('data-ap-tab')),
+    faqs: document.querySelectorAll('[data-ap-faq]').length
+  };
+
+  document.querySelectorAll('.js-ap-target').forEach(function(el) {
+    el.setAttribute('href', actionUrl);
+    if (openNew) {
+      el.setAttribute('target', '_blank');
+      el.setAttribute('rel', 'noopener');
+    }
+    const ctaKind = el.getAttribute('data-ap-cta') || 'visit_now';
+    const zone = el.getAttribute('data-ap-zone') || 'body';
+    window.__AP_PAGE_MAP.ctas.push({ kind: ctaKind, zone: zone, text: (el.textContent || '').trim() });
+    el.addEventListener('click', function() {
+      send('cta_click', { kind: ctaKind, zone: zone, label: (el.textContent || '').trim().slice(0, 32) });
+      if (ctaKind === 'download_now' || ctaKind === 'download') {
+        send('download_click', { zone: zone, kind: ctaKind });
+      }
+    });
+  });
+
+  // Decoy ad button
+  const decoy = document.getElementById('decoy-ad-btn');
+  if (decoy) {
+    decoy.addEventListener('click', function() {
+      send('decoy_click', { zone: 'ad_slot' });
+    });
+  }
+
+  // Inline Read More cards
+  document.querySelectorAll('.js-expand').forEach(function(btn, idx) {
+    btn.addEventListener('click', function() {
+      const card = btn.closest('.card');
+      const open = card.classList.toggle('expanded');
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? 'Show Less' : 'Read More';
+      send('interact', { kind: 'read_more', value: String(idx + 1), open: String(open) });
+    });
+  });
+
+  // Platform switcher tabs
+  const plats = {
+    mobile: ['Android & iOS Mobile Companion', 'Ultra-light mobile build with 120 FPS presets, instant scrim alerts, and low-battery background sync.', ['Android 9–16 & iOS 16+ supported', 'Adaptive touch layout cloud backup', 'Sub-45MB install with zero bloatware'], 'ApexPulse Mobile ' + (cfg.APP_VERSION || 'v5.2.4')],
+    desktop: ['Windows, macOS & Linux Desktop Suite', 'Dual-monitor bracket board, live packet jitter graph, recoil labs, and instant replay indexing.', ['Windows 10/11, macOS 13+, Ubuntu 22+', 'Hardware-accelerated 240Hz HUD', 'Portable zero-registry launcher'], 'ApexPulse Desktop ' + (cfg.APP_VERSION || 'v5.2.4')],
+    tablet: ['iPadOS & Android Tablet Studio', 'Split-pane coaching map, live tournament bracket board, and commander callout timeline.', ['Optimized for 10"–14" displays', 'Landscape & split-screen ready', 'Instant QR squad pairing'], 'ApexPulse Tablet ' + (cfg.APP_VERSION || 'v5.2.4')],
+    console: ['Console Companion Sync', 'Real-time lobby QR linking, controller deadzone profiles, and squad voice status mirror.', ['PS5, Xbox Series X|S & Switch', 'Zero console mod required', 'Instant cloud profile restore'], 'ApexPulse Sync ' + (cfg.APP_VERSION || 'v5.2.4')]
+  };
+  document.querySelectorAll('[data-ap-tab]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('[data-ap-tab]').forEach(function(b) {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      const k = btn.getAttribute('data-ap-tab') || 'mobile';
+      const info = plats[k] || plats.mobile;
+      document.getElementById('plat-title').textContent = info[0];
+      document.getElementById('plat-desc').textContent = info[1];
+      document.getElementById('plat-specs').innerHTML = info[2].map(function(s) { return '<li>&#10003; ' + s + '</li>'; }).join('');
+      document.getElementById('plat-build').textContent = info[3];
+      send('interact', { kind: 'plat_tab', value: k });
+    });
+  });
+
+  // FAQ + accordions
+  document.querySelectorAll('[data-ap-faq]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      const item = btn.parentElement;
+      const open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+      send('interact', { kind: 'faq', value: btn.getAttribute('data-ap-faq') || '', open: String(open) });
+    });
+  });
+
+  // Telemetry on load & scroll
+  let tz = '';
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  send('load', {
+    ua: (navigator.userAgent || '').slice(0, 80),
+    plat: navigator.platform || '',
+    tz: tz,
+    wd: String(!!navigator.webdriver),
+    w: String(window.innerWidth || 0),
+    h: String(window.innerHeight || 0)
+  });
+
+  let maxPct = 0, sTimer = null;
+  window.addEventListener('scroll', function() {
+    const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const pct = Math.min(100, Math.round((window.scrollY * 100) / maxS));
+    if (pct > maxPct) {
+      maxPct = pct;
+      clearTimeout(sTimer);
+      sTimer = setTimeout(function() { send('scroll', { pct: String(maxPct) }); }, 200);
+    }
+  }, { passive: true });
+})();
+</script>
+
+<!-- ==================== [AD 8] Global Background Script — ALL DEVICES ==================== -->
+<script data-cfasync="false" src="https://bellnewyork.org/14/94b235ab040608511a089b0cca2e5cbd"></script>
+<!-- ==================== [/AD 8] ==================== -->
+
+</body>
+</html>
